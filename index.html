@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Engine Launch</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f0f0f0;
+    }
+    input {
+      padding: 10px;
+      width: 300px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Engine Launch</h1>
+  <p>Type a search or paste a URL</p>
+  <input type="text" id="search" placeholder="Search or URL">
+  <button onclick="launch()">Go</button>
+
+  <script>
+    function launch() {
+      const query = document.getElementById("search").value.trim();
+      if (!query) return;
+
+      let target;
+      if (query.startsWith("http")) {
+        target = query;
+      } else {
+        target = "https://www.google.com/search?q=" + encodeURIComponent(query);
+      }
+
+      const encoded = encodeURIComponent(target);
+      window.location.href = "https://your-proxy-url.com/proxy?url=" + encoded;
+    }
+  </script>
+</body>
+</html>
